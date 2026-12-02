@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Blog posts · SBS Admin</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="in">
+    <a class="brand" href="/"><img src="/sbs-logo.svg" alt="SBS"><div><b>Shree Building Solutions</b><span>Blog admin</span></div></a>
+    <a class="btn btn-ghost btn-sm hide-sm" data-site="/blog" target="_blank" rel="noopener">View blog</a>
+    <div class="who"><span class="avatar" id="avatar">A</span><span class="name" id="username"></span></div>
+    <button class="icon-btn" id="logout" title="Sign out" aria-label="Sign out"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></svg></button>
+  </div>
+</header>
+
+<main class="page">
+  <div class="page-head">
+    <div>
+      <h1>Blog posts</h1>
+      <p>Everything you publish here appears on <a data-site="/blog" target="_blank" rel="noopener">shreebuildingsolutions.in/blog</a>.</p>
+    </div>
+    <a class="btn btn-accent" href="/editor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>New post</a>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><i style="background:rgba(30,36,39,.07)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h10l4 4v12H5z"/><path d="M9 12h6M9 16h6"/></svg></i><div><b id="sTotal">–</b><span>Total posts</span></div></div>
+    <div class="stat"><i style="background:rgba(31,122,90,.12);color:#1F7A5A"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg></i><div><b id="sPub">–</b><span>Published</span></div></div>
+    <div class="stat"><i style="background:rgba(245,197,24,.2);color:#8a6a00"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></i><div><b id="sDraft">–</b><span>Drafts</span></div></div>
+  </div>
+
+  <div class="toolbar">
+    <label class="search"><span class="sr">Search posts</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Search by title or description"></label>
+    <div class="seg" role="group" aria-label="Filter">
+      <button aria-pressed="true" data-f="all">All</button><button aria-pressed="false" data-f="published">Published</button><button aria-pressed="false" data-f="draft">Drafts</button>
+    </div>
+  </div>
+
+  <div class="list" id="list" aria-live="polite">
+    <div class="skel"></div><div class="skel"></div><div class="skel"></div>
+  </div>
+</main>
+
+<script type="module" src="/js/dashboard.js"></script>
+</body>
+</html>

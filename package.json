@@ -1,0 +1,14 @@
+{
+  "name": "shree-building-solutions-admin",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Blog admin for Shree Building Solutions (admin.shreebuildingsolutions.in). Posts and images stored in Cloudinary.",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "start": "node scripts/dev.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

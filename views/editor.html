@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Editor · SBS Admin</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+<header class="topbar editor-bar">
+  <div class="in">
+    <a class="back" href="/"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>All posts</a>
+    <span class="save-state" id="saveState"></span>
+    <a class="btn btn-ghost btn-sm hidden" id="viewLive" target="_blank" rel="noopener">View live</a>
+    <button class="btn btn-ghost btn-sm" id="saveDraft">Save draft</button>
+    <button class="btn btn-accent btn-sm" id="publish">Publish</button>
+  </div>
+</header>
+
+<main class="page">
+  <form class="grid" id="form" novalidate>
+    <div>
+      <section class="card">
+        <div class="field" data-f="title">
+          <label class="sr" for="title">Title</label>
+          <textarea class="input title-input" id="title" rows="1" placeholder="Post title" maxlength="140" autocomplete="off"></textarea>
+          <div class="slug"><span id="slugBase">shreebuildingsolutions.in/blog/</span><label class="sr" for="slug">URL slug</label><input id="slug" placeholder="post-url" maxlength="80" spellcheck="false"></div>
+          <p class="err hidden"></p>
+        </div>
+        <div class="field" data-f="excerpt">
+          <label class="label" for="excerpt">Short description <small><span id="exCount">0</span>/300</small></label>
+          <textarea class="textarea" id="excerpt" rows="3" maxlength="300" placeholder="One or two sentences shown on the blog list and in Google results."></textarea>
+          <p class="err hidden"></p>
+        </div>
+        <div class="field" data-f="body">
+          <label class="label" for="body">Article <small id="wc">0 words</small></label>
+          <div class="md-tools" role="toolbar" aria-label="Formatting">
+            <button type="button" data-md="h2" title="Heading">H2</button>
+            <button type="button" data-md="h3" title="Sub-heading">H3</button>
+            <span class="sep"></span>
+            <button type="button" data-md="bold" title="Bold (Ctrl+B)"><b>B</b></button>
+            <button type="button" data-md="italic" title="Italic (Ctrl+I)"><i>I</i></button>
+            <button type="button" data-md="link" title="Link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></button>
+            <span class="sep"></span>
+            <button type="button" data-md="ul" title="Bullet list"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></svg></button>
+            <button type="button" data-md="ol" title="Numbered list"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 6h10M10 12h10M10 18h10M4 5h1v4M3.5 15h2l-2 3h2"/></svg></button>
+            <button type="button" data-md="quote" title="Quote"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 17c-2 0-3-1.5-3-3.5C4 10 6 7 9 6l.6 1.2C7.8 8.2 7 9.6 7 11h2v6zm9 0c-2 0-3-1.5-3-3.5 0-3.5 2-6.5 5-7.5l.6 1.2C16.8 8.2 16 9.6 16 11h2v6z"/></svg></button>
+            <button type="button" data-md="hr" title="Divider">—</button>
+            <button type="button" data-md="image" title="Insert image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></svg>Image</button>
+            <span class="tabs" role="group" aria-label="View"><button type="button" aria-pressed="true" data-tab="write">Write</button><button type="button" aria-pressed="false" data-tab="preview">Preview</button></span>
+          </div>
+          <textarea class="textarea body-area" id="body" placeholder="Start writing…&#10;&#10;## A heading&#10;Normal paragraph text. **Bold**, *italic*.&#10;&#10;- A bullet point&#10;- Another one"></textarea>
+          <div class="preview prose hidden" id="preview"></div>
+          <p class="hint">Formatting: <code>## Heading</code> · <code>**bold**</code> · <code>*italic*</code> · <code>- list</code> · <code>&gt; quote</code> · <code>[text](https://link)</code>. Or use the buttons.</p>
+          <p class="err hidden"></p>
+          <input type="file" id="inlineFile" accept="image/*" hidden>
+        </div>
+      </section>
+    </div>
+
+    <aside class="side">
+      <section class="card">
+        <h4>Cover image</h4>
+        <div class="field" data-f="cover">
+          <div class="drop" id="drop" tabindex="0" role="button" aria-label="Upload cover image">
+            <div id="dropTxt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5M4 16v4h16v-4"/></svg><b>Drop an image or click</b><span>JPG, PNG or WebP · landscape works best</span></div>
+            <img id="coverImg" class="hidden" alt="">
+            <span class="prog" id="prog"></span>
+          </div>
+          <input type="file" id="coverFile" accept="image/*" hidden>
+          <div class="cover-actions hidden" id="coverActions">
+            <button type="button" class="btn btn-ghost btn-sm" id="replaceCover">Replace</button>
+            <button type="button" class="btn btn-danger btn-sm" id="removeCover">Remove</button>
+          </div>
+          <div class="field" style="margin-top:12px">
+            <label class="label" for="alt">Image description <small>for accessibility &amp; Google</small></label>
+            <input class="input" id="alt" maxlength="200" placeholder="e.g. Epoxy floor in a pharma plant">
+          </div>
+          <p class="err hidden"></p>
+        </div>
+      </section>
+
+      <section class="card">
+        <h4>Status</h4>
+        <div class="info">
+          <div><span>Status</span><span class="pill draft" id="statusPill">Draft</span></div>
+          <div><span>Reading time</span><b id="rt">1 min</b></div>
+          <div><span>Created</span><b id="created">–</b></div>
+          <div><span>Last saved</span><b id="saved">Not saved yet</b></div>
+        </div>
+      </section>
+
+      <section class="card hidden" id="dangerCard">
+        <h4>Danger zone</h4>
+        <button type="button" class="btn btn-danger" id="delete" style="width:100%">Delete this post</button>
+      </section>
+    </aside>
+  </form>
+</main>
+
+<script type="module" src="/js/editor.js"></script>
+</body>
+</html>

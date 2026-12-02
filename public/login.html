@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Sign in · SBS Admin</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+<div class="login-wrap">
+  <aside class="login-art" aria-hidden="true">
+    <span class="logo-chip"><img src="/sbs-logo.svg" alt=""></span>
+    <div>
+      <h2>Write it once. It's live on the website.</h2>
+      <p>Publish site stories, product guides and project write-ups to shreebuildingsolutions.in/blog.</p>
+    </div>
+    <svg class="stripes" viewBox="0 0 200 200"><g transform="rotate(-30 100 100)"><rect x="-40" y="40" width="300" height="22" fill="#F5C518"/><rect x="-40" y="80" width="300" height="22" fill="#1F7A5A"/><rect x="-40" y="120" width="300" height="22" fill="#D7141B"/></g></svg>
+  </aside>
+  <main class="login-form">
+    <form class="login-card" id="form" novalidate>
+      <h1>Welcome back</h1>
+      <p>Sign in to manage the Shree Building Solutions blog.</p>
+      <div class="alert hidden" id="alert" role="alert"></div>
+      <div class="field">
+        <label class="label" for="u">Username</label>
+        <input class="input" id="u" name="username" autocomplete="username" required autofocus>
+      </div>
+      <div class="field">
+        <label class="label" for="p">Password</label>
+        <div class="pw">
+          <input class="input" id="p" name="password" type="password" autocomplete="current-password" required>
+          <button type="button" class="icon-btn" id="eye" aria-label="Show password"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
+        </div>
+      </div>
+      <button class="btn btn-primary" id="go" type="submit">Sign in</button>
+    </form>
+  </main>
+</div>
+<script type="module">
+  import { $ , api } from '/js/common.js';
+  const next = new URLSearchParams(location.search).get('next');
+  const safeNext = next && next.startsWith('/') && !next.startsWith('//') ? next : '/';
+  // Already signed in? go straight in.
+  fetch('/api/me', { credentials: 'same-origin' }).then((r) => { if (r.ok) location.replace(safeNext); });
+  $('#eye').addEventListener('click', () => { const p = $('#p'); p.type = p.type === 'password' ? 'text' : 'password'; });
+  $('#form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = $('#go'), alertBox = $('#alert');
+    alertBox.classList.add('hidden');
+    if (!$('#u').value.trim() || !$('#p').value) { alertBox.textContent = 'Enter your username and password.'; alertBox.classList.remove('hidden'); return; }
+    btn.disabled = true; btn.innerHTML = '<span class="spin"></span> Signing in…';
+    try {
+      await api('/api/login', { method: 'POST', body: { username: $('#u').value, password: $('#p').value } });
+      location.replace(safeNext);
+    } catch (err) {
+      alertBox.textContent = err.message; alertBox.classList.remove('hidden');
+      btn.disabled = false; btn.textContent = 'Sign in'; $('#p').select();
+    }
+  });
+</script>
+</body>
+</html>
